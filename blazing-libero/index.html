@@ -83,6 +83,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}footer i
 </style>
 </head>
 <body>
+<style>
+.bar{background:#ef3b36!important;backdrop-filter:none!important;border-bottom:0!important;color:#fff}
+.bar .home,.bar .brand{color:#fff;font:22px Jua,"Noto Sans KR",sans-serif!important;gap:10px}
+.bar .home img,.bar .brand img{width:40px!important;height:40px!important;background:#fff;border-radius:50%;padding:4px;box-shadow:0 0 0 2px #ffb703}
+.bar nav a{color:#fff!important;opacity:.92}
+.bar nav a:hover{opacity:1;background:#0002!important}
+.lang{background:#0002!important;border:0!important}
+.lang button{color:#fff!important}
+.lang button[aria-pressed=true]{background:#fff!important;color:#ef3b36!important}
+.bar a:focus-visible,.bar button:focus-visible{outline-color:#ffb703!important}
+</style>
 <header class="bar">
   <a class="brand" href="../index.html"><img src="../img/favicon.png" alt="">No Problem Games</a>
   <nav aria-label="메뉴">
@@ -109,19 +120,20 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}footer i
 
 <section class="band" id="demo"><div class="in demo">
   <div class="pad" id="pad">
-    <canvas id="cv" width="480" height="640" aria-label="슛 체험판"></canvas>
+    <canvas id="cv" width="480" height="640" aria-label="드리블 슛 체험판"></canvas>
     <div class="hud"><span id="score">GOAL 0 / 0</span><span id="msg"></span></div>
-    <div class="tip" id="tip"><span class="k">공에서 골대 쪽으로 쓸어 올려 보세요<br>휘게 쓸면 감아찹니다</span><span class="e">Swipe up from the ball toward goal<br>Swipe in an arc to curl it</span></div>
+    <div class="tip" id="tip"><span class="k">좌우로 끌어 수비를 피하고<br>골대 앞에서 위로 쓸어 슛!</span><span class="e">Drag left/right to dodge defenders<br>then swipe up near goal to shoot!</span></div>
     <div class="gauge" aria-hidden="true"><i id="gauge"></i></div>
     <button type="button" class="fire" id="fire" disabled><span class="k">🔥 불꽃 슛</span><span class="e">🔥 Blaze Shot</span></button>
   </div>
   <div>
-    <h2 class="sec-t"><span class="k">쓸어서 차는 슛</span><span class="e">Swipe to shoot</span></h2>
-    <p class="sec-s"><span class="k">이 화면에서 직접 해 보세요. 실제 게임의 슛 규칙을 옮긴 작은 체험판입니다.</span><span class="e">Try it right here — a small demo built on the real game's shooting rules.</span></p>
+    <h2 class="sec-t"><span class="k">제치고, 쓸어서 차라</span><span class="e">Beat them, then swipe</span></h2>
+    <p class="sec-s"><span class="k">이 화면에서 직접 해 보세요. 실제 게임의 「불꽃 돌파」를 옮긴 작은 체험판입니다.</span><span class="e">Try it right here — a small demo of the real game's Blaze Run mode.</span></p>
     <ul>
-      <li><span class="k">쓸어 올린 방향으로, 쓸어 올린 높이만큼 공이 날아갑니다.</span><span class="e">The ball flies where you swipe, as high as you swipe.</span></li>
+      <li><span class="k">선수는 골대를 향해 달립니다. 화면을 좌우로 끌어 달려드는 수비를 피하세요. 「!」가 뜨면 태클이 들어와요.</span><span class="e">Your player charges at goal. Drag left and right to dodge defenders — a "!" means a tackle is coming.</span></li>
+      <li><span class="k">노란 점선을 넘으면 슛 거리. 위로 쓸어 올린 방향과 높이만큼 공이 날아갑니다.</span><span class="e">Past the yellow dashed line you're in range. The ball goes where and how high you swipe.</span></li>
       <li><span class="k">휘게 쓸면 공도 휩니다. 키퍼는 곧게 오는 공만 읽어요.</span><span class="e">Swipe in an arc and the ball curls. Keepers only read straight shots.</span></li>
-      <li><span class="k">골을 넣으면 게이지가 찹니다. 가득 차면 키퍼까지 날려 버리는 불꽃 슛!</span><span class="e">Goals fill the gauge. When it's full, fire a Blaze Shot that blows the keeper away!</span></li>
+      <li><span class="k">골을 넣으면 게이지가 찹니다. 가득 차면 태클도 튕겨 내고 키퍼까지 날려 버리는 불꽃 슛!</span><span class="e">Goals fill the gauge. When it's full, fire a Blaze Shot that shrugs off tackles and blows the keeper away!</span></li>
     </ul>
   </div>
 </div></section>
@@ -189,89 +201,107 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}footer i
   setLang(saved||'ko'); btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
   document.getElementById('yr').textContent=new Date().getFullYear();
 }
-{ // ===== 슛 체험판: 쓸기 방향 = 목표, 쓸기 높이 = 공 높이, 휜 정도 = 감아차기, 골 3번 = 불꽃 슛 =====
-  const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=480,H=640;
+{ // ===== 드리블 슛 체험판: 좌우로 끌어 수비를 피하고, 골대 앞에서 위로 쓸어 슛 =====
+  const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=480,H=640,$=id=>document.getElementById(id),fireB=$('fire');
   const en=()=>document.documentElement.dataset.lang==='en';
-  const $=id=>document.getElementById(id),fireB=$('fire');
-  // 골대(화면 위쪽). 골문 좌표: x -1..1, y 0(땅)..1(크로스바)
-  const G={x0:90,x1:390,top:150,bot:270};
-  const gx=x=>(G.x0+G.x1)/2+x*(G.x1-G.x0)/2, gy=y=>G.bot-y*(G.bot-G.top);
-  const BALL={x:240,y:560};
-  let st={goals:0,shots:0,gauge:0,armed:false},sw=null,shot=null,kp={x:0,tx:0,dive:0,dir:0,t:0,fly:0},msg={t:0,s:''},parts=[];
-  const say=(ko,e)=>{msg={t:1.4,s:en()?e:ko}};
+  const GZ=60,GW=3.66,GH=2.44,RANGE=40; // 골라인 z, 골대 반폭·높이(m), 슛 가능 거리 시작
+  let st={goals:0,shots:0,gauge:0,armed:false},pl,defs,kp,ball,shot,phase,msg={t:0,s:''},parts=[],drag=null,camX=0,camZ=0,flash=0;
+  const say=(ko,e,t=1.3)=>{msg={t,s:en()?e:ko}};
+  function reset(){pl={x:0,z:0,vx:0,tx:0};defs=[{x:-4,z:17,c:0},{x:5,z:29,c:0},{x:-1,z:39,c:0}].map(d=>({...d,x:d.x+(Math.random()-.5)*6,st:'mark',t:0}));kp={x:0,tx:0,dive:0,dir:0,fly:0};ball={x:0,y:0.11,z:0.7};shot=null;phase='run';}
   const hud=()=>{$('score').textContent=`GOAL ${st.goals} / ${st.shots}`;$('gauge').style.width=Math.min(1,st.gauge/3)*100+'%';const on=st.gauge>=3;fireB.disabled=!on&&!st.armed;fireB.classList.toggle('on',on&&!st.armed);fireB.classList.toggle('armed',st.armed)};
-  fireB.addEventListener('click',()=>{if(st.gauge>=3&&!st.armed){st.armed=true;st.gauge=0;say('불꽃 슛 준비! 쓸어서 차라','Blaze Shot ready! Swipe to fire');hud()}});
+  fireB.addEventListener('click',()=>{if(st.gauge>=3&&!st.armed){st.armed=true;st.gauge=0;say('불꽃 슛 준비! 태클도 튕겨 낸다','Blaze Shot ready! Tackles bounce off');hud()}});
+  // 원근: 선수 뒤 9m, 높이 5m 에서 본다
+  const F=430,CH=7.5,HOR=130,prj=(x,y,z)=>{const d=Math.max(0.8,z-camZ);return{x:W/2+(x-camX)*F/d,y:HOR+(CH-y)*F/d,s:F/d}};
   const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
-  cv.addEventListener('pointerdown',e=>{if(shot)return;const p=pos(e);sw={pts:[p],t:performance.now()};cv.setPointerCapture(e.pointerId);$('tip').style.opacity=0});
-  cv.addEventListener('pointermove',e=>{if(sw)sw.pts.push(pos(e))});
-  const end=()=>{if(!sw)return;const P=sw.pts,a=P[0],b=P[P.length-1];sw=null;
-    const dy=a.y-b.y; if(P.length<3||dy<40)return say('위로 쓸어 올려야 차요','Swipe upward to shoot');
-    // 쓸기 끝점 → 골문 안 목표. 휜 정도 = 중간점이 곧은 선에서 벗어난 거리
-    const tx=Math.max(-1.35,Math.min(1.35,(b.x-240)/150)), ty=Math.max(0.05,Math.min(1.35,(dy-60)/300));
-    const m=P[Math.floor(P.length/2)],cx=(a.x+b.x)/2,curve=Math.max(-1,Math.min(1,(m.x-cx)/45));
-    fireShot(tx,ty,curve)};
-  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',()=>sw=null);
-  function fireShot(tx,ty,curve){
-    st.shots++; const sp=st.armed;
-    // 휘는 공은 반대쪽으로 출발해 목표로 휘어 들어간다. 키퍼는 출발 방향(곧은 선)만 읽는다
-    shot={t:0,dur:sp?0.42:0.62,tx,ty,curve:sp?0:curve,sp,done:false};
-    const read=tx-curve*0.55; kp.tx=Math.max(-1,Math.min(1,read)); kp.t=0; kp.dive=0; kp.dir=0; kp.fly=0;
-    st.armed=false; hud();
+  cv.addEventListener('pointerdown',e=>{const p=pos(e);drag={x0:p.x,y0:p.y,px:pl.tx,pts:[p],t:performance.now()};cv.setPointerCapture(e.pointerId);$('tip').style.opacity=0});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);drag.pts.push(p);if(phase==='run')pl.tx=Math.max(-17,Math.min(17,drag.px+(p.x-drag.x0)/24))});
+  const up=()=>{if(!drag)return;const P=drag.pts,a=P[0],b=P[P.length-1],dy=a.y-b.y,fast=performance.now()-drag.t<450;drag=null;
+    if(phase!=='run'||dy<60||!fast||Math.abs(b.x-a.x)>dy*1.3)return;
+    if(pl.z<RANGE-2)return say('더 가까이 가서 쏴라!','Get closer to shoot!');
+    const tx=Math.max(-5,Math.min(5,pl.x*0.35+(b.x-a.x)/38)),ty=Math.max(0.15,Math.min(3.2,(dy-50)/150));
+    const m=P[Math.floor(P.length/2)],curve=Math.max(-1,Math.min(1,(m.x-(a.x+b.x)/2)/40));
+    shoot(tx,ty,curve)};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>drag=null);
+  function shoot(tx,ty,curve){
+    st.shots++;const sp=st.armed;st.armed=false;phase='shot';
+    const dist=Math.hypot(tx-pl.x,GZ-pl.z);shot={t:0,dur:dist/(sp?34:24),x0:ball.x,z0:ball.z,tx,ty,curve:sp?0:curve,sp,done:false};
+    kp.tx=Math.max(-GW,Math.min(GW,tx-curve*1.6));kp.dive=0;kp.t=0;hud(); // 키퍼는 곧은 방향만 읽는다
   }
-  function result(goal,why){
-    if(goal){st.goals++;if(!shot.sp)st.gauge++;say(shot.sp?'키퍼까지 날렸다!!':'GOAL!!',shot.sp?'Keeper blown away!!':'GOAL!!');for(let i=0;i<40;i++)parts.push({x:gx(shot.tx),y:gy(shot.ty),vx:(Math.random()-.5)*400,vy:(Math.random()-.8)*400,l:1,c:Math.random()<.5?'#ffd23f':'#ff6a1a'})}
-    else say(why[0],why[1]);
-    hud(); setTimeout(()=>{shot=null;kp.dive=0;kp.fly=0;kp.x*=.3},900);
+  function end(goal,ko,e){
+    if(goal){st.goals++;if(!shot.sp)st.gauge++;say(shot.sp?'키퍼까지 날렸다!!':'GOAL!!',shot.sp?'Keeper blown away!!':'GOAL!!');flash=0.5;const q=prj(ball.x,ball.y,ball.z);for(let i=0;i<50;i++)parts.push({x:q.x,y:q.y,vx:(Math.random()-.5)*420,vy:(Math.random()-.9)*420,l:1,c:Math.random()<.5?'#ffd23f':'#ff6a1a'})}
+    else say(ko,e);
+    phase='end';hud();setTimeout(reset,1300);
   }
-  let last=performance.now();
+  reset();let last=performance.now();
   function frame(now){
     const dt=Math.min(.05,(now-last)/1000);last=now;
-    // 키퍼: 평소엔 좌우로 살짝, 슛이 나가면 0.16초 뒤 읽은 쪽으로 다이빙
+    if(phase==='run'){
+      // 선수: 앞으로 달리며 손가락을 따라 좌우로. 골대 앞 12m 에서 멈춰 슛을 기다린다
+      const vz=pl.z<GZ-12?8:0;pl.z+=vz*dt;pl.vx+=((pl.tx-pl.x)*6-pl.vx)*Math.min(1,dt*8);pl.x+=pl.vx*dt;
+      ball.x=pl.x+Math.sin(now/90)*0.1;ball.z=pl.z+0.75+Math.abs(Math.sin(now/180))*0.35;ball.y=0.11;
+      for(const d of defs){const dz=d.z-pl.z;
+        if(d.st==='mark'&&dz<11&&dz>-1){d.x+=Math.sign(pl.x-d.x)*Math.min(Math.abs(pl.x-d.x),3.4*dt);if(dz<4&&Math.abs(pl.x-d.x)<2.4){d.st='lunge';d.t=0;d.lx=pl.x}}
+        if(d.st==='lunge'){d.t+=dt;if(d.t>0.25)d.x+=(d.lx-d.x)*Math.min(1,dt*7);if(d.t>0.7)d.st='down'} // 「!」 뒤 0.25초 지나서 미끄러져 들어온다
+        if(d.st!=='down'&&Math.abs(d.z-pl.z)<0.8&&Math.abs(d.x-pl.x)<0.95){if(st.armed){d.st='down';say('튕겨 냈다!','Bounced off!')}else{phase='end';say('공을 빼앗겼다!','Tackled!');hud();setTimeout(reset,1100)}}}
+      if(GZ-pl.z<=GZ-RANGE&&!pl.ready){pl.ready=1;say('지금! 위로 쓸어 슛','Now! Swipe up to shoot',1.6)}
+    }
     if(shot&&!shot.done){
-      shot.t+=dt; kp.t+=dt;
-      if(kp.t>0.16&&!kp.dive&&!shot.sp){kp.dir=Math.sign(kp.tx-kp.x)||1;kp.dive=Math.abs(kp.tx-kp.x)>0.25?1:0.01}
-      if(kp.dive>0&&kp.dive<1)kp.dive=Math.min(1,kp.dive+dt*4);
-      if(kp.dive)kp.x+=Math.max(-1,Math.min(1,(kp.tx-kp.x)))*dt*5.2;
-      if(shot.t>=shot.dur){shot.done=true;const x=shot.tx,y=shot.ty;
-        if(shot.sp){kp.fly=1;return result(true),requestAnimationFrame(frame)}
-        if(Math.abs(x)>1||y>1){result(false,Math.abs(x)>1.08||y>1.08?['빗나갔다!','Wide!']:['골대 맞고 나왔다!','Off the post!']);}
-        else{const reach=0.34+(kp.dive?0.12:0);const hit=Math.abs(x-kp.x)<reach&&(y<0.85||Math.abs(x-kp.x)<0.2);
-          if(hit)result(false,['키퍼 선방!','Saved!']);else result(true)}}
-    } else if(!shot){kp.x+=(Math.sin(now/700)*0.25-kp.x)*dt*2}
-    draw(now,dt); requestAnimationFrame(frame);
+      shot.t+=dt;kp.t+=dt;const k=Math.min(1,shot.t/shot.dur);
+      ball.x=shot.x0+(shot.tx-shot.x0)*k+shot.curve*-2.4*Math.sin(Math.PI*k);ball.z=shot.z0+(GZ-shot.z0)*k;ball.y=0.11+(shot.ty-0.11)*k+Math.sin(Math.PI*k)*0.8;
+      if(shot.sp)for(let i=0;i<3;i++){const q=prj(ball.x,ball.y,ball.z);parts.push({x:q.x,y:q.y,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60+40,l:.6,c:['#ffd23f','#ff6a1a','#e8322b'][i]})}
+      if(kp.t>0.15&&!kp.dive&&!shot.sp){kp.dir=Math.sign(kp.tx-kp.x)||1;kp.dive=Math.abs(kp.tx-kp.x)>0.6?1:0.01}
+      if(kp.dive)kp.x+=Math.max(-1,Math.min(1,kp.tx-kp.x))*dt*7;
+      if(k>=1){shot.done=true;const x=ball.x,y=shot.ty;
+        if(shot.sp){kp.fly=1;end(true)}
+        else if(Math.abs(x)>GW||y>GH)end(false,'빗나갔다!','Wide!');
+        else if(Math.abs(x-kp.x)<(kp.dive?1.35:0.9)&&y<2.1)end(false,'키퍼 선방!','Saved!');
+        else end(true)}
+    } else if(phase==='run'){kp.x+=((pl.x*0.12)-kp.x)*dt*2}
+    if(kp.fly)kp.fly+=dt;
+    camX+=(pl.x*0.55-camX)*Math.min(1,dt*4);camZ=pl.z-11;
+    draw(now,dt);requestAnimationFrame(frame);
   }
+  function quad(a,b,c,d,col){g.fillStyle=col;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.lineTo(d.x,d.y);g.fill()}
+  function line(x1,z1,x2,z2){const a=prj(x1,0,z1),b=prj(x2,0,z2);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+  function person(x,z,col,shorts,o={}){const q=prj(x,0,z),s=q.s;if(z<camZ+1)return;g.save();g.translate(q.x,q.y);
+    if(o.rot)g.rotate(o.rot);if(o.lift)g.translate(0,-o.lift*s);
+    g.fillStyle='#0004';g.beginPath();g.ellipse(0,0,0.45*s,0.14*s,0,0,7);g.fill();
+    const run=o.run?Math.sin(performance.now()/70)*0.18*s:0;
+    g.fillStyle=shorts;g.fillRect(-0.24*s,-0.85*s,0.2*s,0.85*s+run);g.fillRect(0.04*s,-0.85*s,0.2*s,0.85*s-run);
+    g.fillStyle=col;g.fillRect(-0.3*s,-1.45*s,0.6*s,0.65*s);
+    if(o.gk){g.fillRect(-0.62*s,-1.42*s,0.32*s,0.16*s);g.fillRect(0.3*s,-1.42*s,0.32*s,0.16*s)}
+    g.fillStyle='#f1c7a1';g.beginPath();g.arc(0,-1.62*s,0.19*s,0,7);g.fill();
+    if(o.hair){g.fillStyle='#1b1b1b';g.beginPath();g.arc(0,-1.68*s,0.2*s,Math.PI,0);g.fill()}
+    if(o.warn){g.fillStyle='#ff3b3b';g.font=`900 ${Math.max(12,0.6*s)}px sans-serif`;g.textAlign='center';g.fillText('!',0,-2.05*s)}
+    g.restore()}
   function draw(now,dt){
-    // 잔디·선
-    const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#101a3a');sky.addColorStop(.3,'#1b2b55');sky.addColorStop(.31,'#2f8a3a');sky.addColorStop(1,'#256f2f');g.fillStyle=sky;g.fillRect(0,0,W,H);
-    for(let i=0;i<8;i++){g.fillStyle=i%2?'#ffffff08':'#00000008';g.fillRect(0,198+i*56,W,56)}
-    g.fillStyle='#ffffff10';for(let i=0;i<30;i++)g.fillRect((i*37)%W,40+(i*53)%110,3,3); // 관중 불빛
-    g.strokeStyle='#ffffffcc';g.lineWidth=3;g.beginPath();g.moveTo(20,G.bot);g.lineTo(W-20,G.bot);g.stroke();
-    g.beginPath();g.moveTo(60,G.bot);g.lineTo(20,G.bot+120);g.moveTo(W-60,G.bot);g.lineTo(W-20,G.bot+120);g.moveTo(20,G.bot+120);g.lineTo(W-20,G.bot+120);g.stroke();
-    g.beginPath();g.arc(240,G.bot+150,4,0,7);g.fillStyle='#fff';g.fill();
-    // 그물·골대
-    g.strokeStyle='#ffffff30';g.lineWidth=1;for(let x=G.x0;x<=G.x1;x+=15){g.beginPath();g.moveTo(x,G.top);g.lineTo(x,G.bot);g.stroke()}for(let y=G.top;y<=G.bot;y+=15){g.beginPath();g.moveTo(G.x0,y);g.lineTo(G.x1,y);g.stroke()}
-    g.strokeStyle='#fff';g.lineWidth=7;g.beginPath();g.moveTo(G.x0,G.bot);g.lineTo(G.x0,G.top);g.lineTo(G.x1,G.top);g.lineTo(G.x1,G.bot);g.stroke();
-    // 키퍼
-    const kx=gx(kp.x),ky=G.bot;g.save();g.translate(kx,ky-(kp.fly?Math.min(1,shot?shot.t-shot.dur:0)*120:0));
-    if(kp.fly)g.rotate(kp.dir*2.5*Math.min(1,(shot?shot.t-shot.dur:0)*3));else if(kp.dive)g.rotate(kp.dir*1.25*Math.min(1,kp.dive));
-    g.fillStyle='#ffd23f';g.fillRect(-14,-58,28,34);g.fillStyle='#1b1b1b';g.fillRect(-12,-24,10,24);g.fillRect(2,-24,10,24);
-    g.fillStyle='#f1c7a1';g.beginPath();g.arc(0,-68,11,0,7);g.fill();g.fillStyle='#ffd23f';g.fillRect(-30,-56,16,9);g.fillRect(14,-56,16,9);g.fillStyle='#4fb2ff';g.fillRect(-36,-58,8,12);g.fillRect(28,-58,8,12);g.restore();
-    // 공
-    let bx=BALL.x,by=BALL.y,bs=16;
-    if(shot){const k=Math.min(1,shot.t/shot.dur),e=k;const ex=gx(shot.tx),ey=gy(shot.ty);
-      bx=BALL.x+(ex-BALL.x)*e+shot.curve*-130*Math.sin(Math.PI*k)*(1-k*.25); by=BALL.y+(ey-BALL.y)*e-Math.sin(Math.PI*k)*30; bs=16-8*k;
-      if(shot.sp)for(let i=0;i<3;i++)parts.push({x:bx,y:by,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60+40,l:.6,c:['#ffd23f','#ff6a1a','#e8322b'][i]});}
-    if(!shot||!shot.done){g.fillStyle='#0004';g.beginPath();g.ellipse(bx,shot?BALL.y+(gy(0)-BALL.y)*Math.min(1,shot.t/shot.dur):by+12,bs,bs*.35,0,0,7);g.fill()}
-    g.fillStyle=st.armed?'#ff6a1a':'#fff';g.beginPath();g.arc(bx,by,bs,0,7);g.fill();g.strokeStyle='#222';g.lineWidth=2;g.stroke();
-    g.fillStyle='#222';g.beginPath();g.arc(bx,by,bs*.35,0,7);g.fill();
-    if(st.armed&&!shot){g.strokeStyle='#ffd23f';g.lineWidth=3;g.beginPath();g.arc(bx,by,bs+8+Math.sin(now/120)*3,0,7);g.stroke()}
-    // 쓸기 궤적
-    if(sw&&sw.pts.length>1){g.strokeStyle='#ffd23fcc';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(sw.pts[0].x,sw.pts[0].y);for(const p of sw.pts)g.lineTo(p.x,p.y);g.stroke()}
-    // 불꽃 조각
+    const sky=g.createLinearGradient(0,0,0,HOR);sky.addColorStop(0,'#0c1430');sky.addColorStop(1,'#1d2c5a');g.fillStyle=sky;g.fillRect(0,0,W,HOR+1);
+    g.fillStyle='#ffffff14';for(let i=0;i<60;i++)g.fillRect((i*53)%W,HOR-60+(i*37)%55,3,3); // 관중석 불빛
+    g.fillStyle='#2a3b6e';g.fillRect(0,HOR-8,W,8);
+    g.fillStyle='#2b8a3a';g.fillRect(0,HOR,W,H-HOR);
+    for(let z=Math.floor(camZ/5)*5;z<GZ+12;z+=5){if((z/5)%2)continue;quad(prj(-40,0,Math.max(z,camZ+1)),prj(40,0,Math.max(z,camZ+1)),prj(40,0,z+5),prj(-40,0,z+5),'#ffffff10')}
+    g.strokeStyle='#ffffffcc';g.lineWidth=2.5;
+    line(-20,camZ+1,-20,GZ);line(20,camZ+1,20,GZ);line(-24,GZ,24,GZ);
+    line(-20.16,GZ-16.5,20.16,GZ-16.5);line(-20.16,GZ-16.5,-20.16,GZ);line(20.16,GZ-16.5,20.16,GZ);
+    line(-9.16,GZ-5.5,9.16,GZ-5.5);line(-9.16,GZ-5.5,-9.16,GZ);line(9.16,GZ-5.5,9.16,GZ);
+    {const q=prj(0,0,GZ-11);g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,Math.max(2,0.15*q.s),0,7);g.fill()}
+    if(phase==='run'&&pl.z>=RANGE-6){const a=prj(-20.16,0,RANGE),b=prj(20.16,0,RANGE);g.strokeStyle=pl.z>=RANGE?'#ffd23f':'#ffd23f66';g.setLineDash([10,8]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([])}
+    // 골대·그물
+    const p1=prj(-GW,0,GZ),p2=prj(GW,0,GZ),p3=prj(GW,GH,GZ),p4=prj(-GW,GH,GZ);
+    quad(p1,p2,p3,p4,'#ffffff18');g.strokeStyle='#ffffff40';g.lineWidth=1;for(let i=1;i<10;i++){const x=-GW+i*GW/5,a=prj(x,0,GZ),b=prj(x,GH,GZ);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+    g.strokeStyle='#fff';g.lineWidth=Math.max(3,0.12*p1.s);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p4.x,p4.y);g.lineTo(p3.x,p3.y);g.lineTo(p2.x,p2.y);g.stroke();
+    // 사람들: 먼 것부터
+    const list=[{z:GZ-0.4,f:()=>person(kp.x,GZ-0.4,'#ffd23f','#1b1b1b',{gk:1,rot:kp.fly?kp.dir*Math.min(2.6,kp.fly*6):kp.dive?kp.dir*1.25*Math.min(1,kp.dive):0,lift:kp.fly?Math.min(1.8,kp.fly*5):0})}];
+    for(const d of defs)list.push({z:d.z,f:()=>person(d.x,d.z,'#2e9a52','#f4f4f4',{run:d.st==='mark'&&d.z-pl.z<11,rot:d.st==='down'?1.3:d.st==='lunge'?Math.sign(d.lx-d.x||1)*0.6:0,warn:d.st==='lunge'})});
+    list.push({z:pl.z,f:()=>person(pl.x,pl.z,'#e8322b','#ffffff',{run:phase==='run'&&pl.z<GZ-12,hair:1})});
+    list.push({z:ball.z+0.01,f:()=>{const q=prj(ball.x,ball.y,ball.z),sh=prj(ball.x,0,ball.z),r=Math.max(3,0.13*q.s);g.fillStyle='#0005';g.beginPath();g.ellipse(sh.x,sh.y,r,r*.35,0,0,7);g.fill();g.fillStyle=st.armed?'#ff6a1a':'#fff';g.beginPath();g.arc(q.x,q.y-r,r,0,7);g.fill();g.strokeStyle='#222';g.lineWidth=1.5;g.stroke();if(st.armed&&phase==='run'){g.strokeStyle='#ffd23f';g.lineWidth=3;g.beginPath();g.arc(q.x,q.y-r,r+6+Math.sin(now/120)*2,0,7);g.stroke()}}});
+    list.sort((a,b)=>b.z-a.z).forEach(o=>o.f());
+    if(drag&&drag.pts.length>1&&phase==='run'&&drag.y0-drag.pts[drag.pts.length-1].y>30){g.strokeStyle='#ffd23fcc';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(drag.pts[0].x,drag.pts[0].y);for(const p of drag.pts)g.lineTo(p.x,p.y);g.stroke()}
     parts=parts.filter(p=>(p.l-=dt*1.4)>0);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.fillRect(p.x-3,p.y-3,6,6)}g.globalAlpha=1;
+    if(flash>0){flash-=dt;g.fillStyle=`rgba(255,240,200,${flash*0.6})`;g.fillRect(0,0,W,H)}
     if(msg.t>0){msg.t-=dt;$('msg').textContent=msg.s}else $('msg').textContent='';
   }
-  hud(); requestAnimationFrame(frame);
+  hud();requestAnimationFrame(frame);
 }
 </script>
 </body>

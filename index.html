@@ -33,7 +33,7 @@ html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
 .bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px Jua,sans-serif;margin-right:auto}
-.bar .brand img{width:40px;height:40px}
+.bar .brand img{width:40px;height:40px;background:#fff;border-radius:50%;padding:4px;box-shadow:0 0 0 2px #ffb703}
 .bar nav{display:flex;gap:4px;flex-wrap:wrap}
 .bar nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
 .bar nav a:hover{background:#0002}
@@ -55,35 +55,43 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 
 <style>
 .hero{position:relative;overflow:hidden;background:var(--red);color:#fff;text-align:center;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(56px,8vw,110px)}
-.rays{position:absolute;left:50%;top:44%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(#fff1 0 7.5deg,#0000 7.5deg 15deg);animation:spin 90s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(1turn)}}
-.sticker{position:relative;display:inline-block;background:#fff;border-radius:50%;width:min(78vw,440px);aspect-ratio:1;padding:9%;box-shadow:0 14px 0 #0003,0 0 0 10px var(--yel)}
+.dots{position:absolute;inset:-60px;background:radial-gradient(circle,#ffffff26 3px,#0000 3.5px) 0 0/34px 34px,radial-gradient(circle,#ffb70333 2px,#0000 2.5px) 17px 17px/34px 34px;animation:drift 14s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translate(34px,34px)}}
+.bub{position:absolute;border-radius:50%;pointer-events:none;animation:bob 7s ease-in-out infinite alternate}
+.bub.a{width:180px;height:180px;left:6%;top:16%;background:#ffffff14}
+.bub.b{width:110px;height:110px;right:9%;top:10%;background:#ffb70326;animation-delay:-2s}
+.bub.c{width:240px;height:240px;right:-60px;bottom:40px;background:#ffffff10;animation-delay:-4s}
+.bub.d{width:70px;height:70px;left:14%;bottom:90px;background:#ffb7032e;animation-delay:-1s}
+@keyframes bob{to{transform:translateY(-18px)}}
+.sticker{position:relative;display:inline-block;background:#fff;border-radius:50%;width:min(78vw,440px);aspect-ratio:1;padding:4%;box-shadow:0 14px 0 #0003,0 0 0 10px var(--yel)}
 .sticker img{width:100%;height:100%;object-fit:contain;display:block}
 .hero h1{position:relative;font-size:clamp(34px,6vw,56px);margin-top:36px}
-.hero p{position:relative;max-width:34em;margin:12px auto 0;font-size:17px;opacity:.95}
+.hero p{position:relative;max-width:44em;margin:14px auto 0;font-size:17px;line-height:1.75;opacity:.95}
+@media(max-width:600px){.hero .br{display:none}}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--bg);clip-path:polygon(0 60%,10% 30%,20% 60%,30% 30%,40% 60%,50% 30%,60% 60%,70% 30%,80% 60%,90% 30%,100% 60%,100% 100%,0 100%)}
 </style>
 <section class="hero" id="top">
-  <div class="rays" aria-hidden="true"></div>
+  <div class="dots" aria-hidden="true"></div><i class="bub a" aria-hidden="true"></i><i class="bub b" aria-hidden="true"></i><i class="bub c" aria-hidden="true"></i><i class="bub d" aria-hidden="true"></i>
   <div class="sticker"><img src="img/npg-round.webp" alt="No Problem Games 로고"></div>
-  <h1><span class="k">재미는 크게, 걱정은 0</span><span class="e">Big fun, zero problems</span></h1>
-  <p><span class="k">노프라블럼 게임즈는 휴대폰에서 손끝으로 즐기는 게임을 만드는 1인 인디 개발사입니다.</span><span class="e">No Problem Games is a one-person indie studio making games you play with a fingertip on your phone.</span></p>
+  <h1><span class="k">재미는 크게! 걱정은 제로!</span><span class="e">Big fun! Zero problems!</span></h1>
+  <p><span class="k">노프라블럼 게임즈(No Problem Games)는 처음엔 호기심으로 시작하고,<br class="br"> 다음엔 재미로 다시 찾게 되는 게임을 만듭니다.<br class="br"> 일상 속 짧은 틈에도 웃으며 즐길 수 있는 게임을 만들기 위해 노력합니다.</span><span class="e">No Problem Games makes games you first try out of curiosity<br class="br"> and keep coming back to for the fun.<br class="br"> We work to make games you can enjoy with a smile, even in the short breaks of your day.</span></p>
   <div class="wave" aria-hidden="true"></div>
 </section>
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
-.about .pix{background:var(--card);border-radius:24px;padding:28px;border:3px solid var(--line)}
-.about .pix img{width:100%;display:block}
+.about .pix{background:var(--card);border-radius:24px;padding:24px;border:3px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.about .pix img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.about .pix img+img{border-left:2px dashed var(--line);padding-left:20px}
 .about p{font-size:17px;max-width:36em}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .vals div{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}
 .vals b{display:block;font:22px Jua,sans-serif;color:var(--red)}
 .vals span{color:var(--sub);font-size:15px}
-@media(max-width:760px){.about{grid-template-columns:1fr}.about .pix{max-width:320px}.vals{grid-template-columns:1fr}}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about .pix{max-width:420px}.vals{grid-template-columns:1fr}}
 </style>
 <section class="band" id="about"><div class="in about">
-  <div class="pix"><img src="img/npg-pixel.webp" alt="No Problem Games 픽셀 로고"></div>
+  <div class="pix"><img src="img/npg-round.webp" alt="No Problem Games 로고"><img src="img/npg-pixel.webp" alt="No Problem Games 도트 로고"></div>
   <div>
     <h2 class="sec-t"><span class="k">노프라블럼 게임즈</span><span class="e">About us</span></h2>
     <p><span class="k">기획부터 그림 정리, 코드, 출시까지 한 사람이 직접 합니다. 오래 붙잡고 놀 수 있는 손맛 좋은 게임을 목표로, 플레이어 의견을 듣고 계속 고쳐 나갑니다.</span><span class="e">One person handles everything from design and art to code and release. We aim for games with great feel that you can keep coming back to, and we keep improving them based on what players tell us.</span></p>

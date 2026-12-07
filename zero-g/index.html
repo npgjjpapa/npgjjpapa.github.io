@@ -10,7 +10,7 @@
 <meta property="og:image" content="../img/og-zero-g.jpg">
 <link rel="icon" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Russo+One&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Russo+One&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 오락실 캐비닛처럼 뜨겁고 빛나는 — 하지만 정보는 또렷하게
    IDEA: 출격 브리핑 화면(격납고 → 파일럿 → 적 보스 → 출격)
@@ -42,9 +42,18 @@ html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
 .lang button{font:700 13px "Noto Sans KR",sans-serif;border:0;background:none;color:var(--sub);padding:6px 12px;min-height:34px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--or);color:#fff}
 @media(max-width:700px){.bar nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.bar nav a{flex:none}}
+.bar{background:#ef3b36!important;backdrop-filter:none!important;border-bottom:0!important;color:#fff}
+.bar .home,.bar .brand{color:#fff;font:22px Jua,"Noto Sans KR",sans-serif!important;gap:10px}
+.bar .home img,.bar .brand img{width:40px!important;height:40px!important;background:#fff;border-radius:50%;padding:4px;box-shadow:0 0 0 2px #ffb703}
+.bar nav a{color:#fff!important;opacity:.92}
+.bar nav a:hover{opacity:1;background:#0002!important}
+.lang{background:#0002!important;border:0!important}
+.lang button{color:#fff!important}
+.lang button[aria-pressed=true]{background:#fff!important;color:#ef3b36!important}
+.bar a:focus-visible,.bar button:focus-visible{outline-color:#ffb703!important}
 </style>
 <header class="bar">
-  <a class="home" href="../index.html"><img src="../img/npg-round.webp" alt="">No Problem Games</a>
+  <a class="home" href="../index.html"><img src="../img/favicon.png" alt="">No Problem Games</a>
   <nav aria-label="메뉴">
     <a href="#demo">ZERO-G</a>
     <a href="#features"><span class="k">특징</span><span class="e">Features</span></a>
