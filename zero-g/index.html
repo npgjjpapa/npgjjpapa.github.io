@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERO-G: Space Patrol</title>
+<meta name="description" content="ZERO-G: Space Patrol — 세로·가로 모두 지원하는 모바일 탄막 슈팅. 2027년 1월 Google Play 출시 예정.">
+<meta property="og:title" content="ZERO-G: Space Patrol">
+<meta property="og:description" content="적탄을 느리게, 반격은 빠르게. 모바일 탄막 슈팅 ZERO-G.">
+<meta property="og:image" content="../img/og-zero-g.jpg">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Russo+One&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 오락실 캐비닛처럼 뜨겁고 빛나는 — 하지만 정보는 또렷하게
+   IDEA: 출격 브리핑 화면(격납고 → 파일럿 → 적 보스 → 출격)
+   PICTURE: 게임 타이틀 그림 전체 화면 + 로고, 그 아래 직접 만져 보는 ZERO-G 감속 미니 데모
+   COLOUR/TYPE: 깊은 우주 남보라 #0c0a1a 바탕, 공장 주황 #ff6a2a 주색, 청록 #35e0ff 감속 색, 분홍 탄 #ff2d7a / Russo One·Black Han Sans 제목 + Noto Sans KR
+   LAYOUT: 상단 바 → 히어로 → 데모 → 특징 → 격납고 → 파일럿 → 보스 → 모드 → FAQ → 바닥글 */
+:root{color-scheme:dark;--bg:#0c0a1a;--bg2:#141128;--ink:#f3eefc;--sub:#a9a3c4;--or:#ff6a2a;--cy:#35e0ff;--pk:#ff2d7a;--cream:#f6ecd9;--line:#2a2548}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Russo One","Black Han Sans",sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+html[data-lang=ko] h2,html[data-lang=ko] h3{font-family:"Black Han Sans","Russo One",sans-serif}
+a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+.sec-t{font-size:clamp(32px,4.6vw,50px);margin-bottom:10px}.lead{color:var(--sub);max-width:40em;margin:0 0 26px;font-size:17px}
+html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(5vw,16px);background:#0c0a1ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .home{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;margin-right:auto;min-height:40px}
+.bar .home img{width:34px}
+.bar nav{display:flex;gap:2px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;border-radius:8px;color:var(--sub)}
+.bar nav a:hover{color:var(--ink);background:#fff1}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:700 13px "Noto Sans KR",sans-serif;border:0;background:none;color:var(--sub);padding:6px 12px;min-height:34px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--or);color:#fff}
+@media(max-width:700px){.bar nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.bar nav a{flex:none}}
+</style>
+<header class="bar">
+  <a class="home" href="../index.html"><img src="../img/npg-round.webp" alt="">No Problem Games</a>
+  <nav aria-label="메뉴">
+    <a href="#demo">ZERO-G</a>
+    <a href="#features"><span class="k">특징</span><span class="e">Features</span></a>
+    <a href="#hangar"><span class="k">격납고</span><span class="e">Hangar</span></a>
+    <a href="#pilots"><span class="k">파일럿</span><span class="e">Pilots</span></a>
+    <a href="#bosses"><span class="k">보스</span><span class="e">Bosses</span></a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="lang" role="group" aria-label="언어 / Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(92vh,860px);display:grid;place-items:end center;text-align:center;padding:40px max(5vw,16px) clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c0a1a00 30%,#0c0a1acc 72%,var(--bg))}
+.hero .logo{width:min(88vw,640px);filter:drop-shadow(0 8px 18px #000c)}
+.hero p{font-size:clamp(17px,2vw,20px);margin:10px auto 22px;max-width:32em;text-shadow:0 2px 8px #000}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;border:1px solid #fff6;color:#fff;border-radius:12px;padding:10px 20px;text-decoration:none;min-height:56px;text-align:left}
+.play svg{width:26px;height:28px}
+.play small{display:block;font-size:12px;opacity:.8}.play b{font-size:18px}
+.badge{display:inline-flex;align-items:center;background:var(--or);color:#fff;font-weight:700;border-radius:12px;padding:10px 18px;min-height:56px}
+</style>
+<section class="hero" id="top">
+  <picture><source media="(orientation:portrait)" srcset="../img/title-bg-port.webp"><img src="../img/title-bg-land.webp" alt=""></picture>
+  <div>
+    <h1><img class="logo" src="../img/zerog-logo.webp" alt="ZERO-G: Space Patrol"></h1>
+    <p><span class="k">쏟아지는 탄막을 느리게 만들고, 그 틈으로 파고들어라.</span><span class="e">Slow the storm of bullets — then slip through the gaps.</span></p>
+    <div class="cta">
+      <a class="play" id="playA" href="#faq" aria-label="Google Play">
+        <svg viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1l14 13L1 27z" fill="#35e0ff"/><path d="M1 1l18 10-4 3z" fill="#3ddc84"/><path d="M1 27l18-10-4-3z" fill="#ff2d7a"/><path d="M19 11l6 3-6 3-4-3z" fill="#ffb703"/></svg>
+        <span><small id="playS"><span class="k">곧 만나요</span><span class="e">Coming soon on</span></small><b>Google Play</b></span>
+      </a>
+      <span class="badge"><span class="k">2027년 1월 출시 예정</span><span class="e">Launching January 2027</span></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.screen{position:relative;aspect-ratio:9/12;max-height:560px;width:100%;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#241a4a,#0a0816);border:2px solid var(--line);box-shadow:0 0 0 6px #000,0 20px 60px #000a;touch-action:none}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.zg{position:absolute;right:14px;bottom:14px;width:92px;height:92px;border-radius:50%;border:3px solid var(--cy);background:#35e0ff22;color:var(--cy);font:20px "Russo One",sans-serif;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.zg.on{background:var(--cy);color:#04121a;box-shadow:0 0 30px var(--cy)}
+.gauge{position:absolute;left:14px;bottom:20px;display:flex;gap:5px}
+.gauge i{width:34px;height:12px;border-radius:3px;background:#fff2;border:1px solid #35e0ff88}
+.gauge i.f{background:var(--cy)}
+.hint{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:13px;color:var(--sub)}
+.zg{white-space:nowrap;font-size:16px}
+@media(max-width:760px){.demo{grid-template-columns:1fr}.screen{max-height:480px;aspect-ratio:3/4}}
+.demo ol{margin:0;padding-left:20px;color:var(--sub)}.demo li{margin:6px 0}.demo li b{color:var(--ink)}
+</style>
+<section class="band" id="demo"><div class="in demo">
+  <div class="screen" id="scr">
+    <canvas id="cv"></canvas>
+    <div class="hint"><span class="k">기체를 끌어 움직이고, ZERO-G를 눌러 보세요</span><span class="e">Drag the ship, then hold ZERO-G</span></div>
+    <div class="gauge" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button class="zg" id="zg" type="button">ZERO-G</button>
+  </div>
+  <div>
+    <h2 class="sec-t"><span class="k">시간을 멈추는 버튼, ZERO-G</span><span class="e">ZERO-G: your time-brake</span></h2>
+    <p class="lead"><span class="k">이 화면에서 직접 해 보세요. 실제 게임 규칙을 그대로 옮긴 작은 체험판입니다.</span><span class="e">Try it right here — a tiny sample of the real rules.</span></p>
+    <ol>
+      <li><span class="k"><b>적을 격추하면</b> 게이지가 찹니다 (최대 3칸).</span><span class="e"><b>Shoot enemies down</b> to fill the gauge (up to 3 bars).</span></li>
+      <li><span class="k"><b>ZERO-G를 쓰면</b> 3초 동안 적과 탄막이 느려집니다.</span><span class="e"><b>Trigger ZERO-G</b> and enemies and bullets slow for 3 seconds.</span></li>
+      <li><span class="k"><b>느려진 동안</b> 내 공격은 더 강해집니다.</span><span class="e"><b>While time is slow</b> your attacks hit harder.</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat div{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.feat svg{width:42px;height:42px;margin-bottom:10px}
+.feat h3{font-size:22px;margin-bottom:6px}
+.feat p{margin:0;color:var(--sub);font-size:15px}
+@media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="features" style="background:var(--bg2)"><div class="in">
+  <h2 class="sec-t"><span class="k">이런 게임이에요</span><span class="e">What's inside</span></h2>
+  <p class="lead"><span class="k">고전 종스크롤 슈팅에서 한 걸음 더 나아간 게임.</span><span class="e">A classic vertical shooter, taken one step further.</span></p>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<style>
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.rail>*{flex:none;scroll-snap-align:start}
+.ship{width:200px;background:linear-gradient(#1b1736,#100d22);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center}
+.ship img{height:130px;width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px #000)}
+.ship b{display:block;font:20px "Russo One",sans-serif;margin-top:8px}
+.ship span{color:var(--sub);font-size:14px}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:-4px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="hangar"><div class="in">
+  <h2 class="sec-t"><span class="k">격납고</span><span class="e">Hangar</span></h2>
+  <p class="lead"><span class="k">전투기 12종. 고르고, 강화하고, 유도탄·근접 무기·폭탄과 지원 드론 12종을 장착하세요.</span><span class="e">12 fighters. Pick, upgrade, and equip missiles, melee, bombs and 12 kinds of support drones.</span></p>
+  <div class="rail" id="ships" tabindex="0" aria-label="전투기"></div>
+  <div class="arrows"><button type="button" data-r="ships" data-d="-1" aria-label="이전">‹</button><button type="button" data-r="ships" data-d="1" aria-label="다음">›</button></div>
+</div></section>
+
+<style>
+.pilots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pilot{text-align:center}
+.pilot .face{aspect-ratio:160/210;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#2a2150,#ff6a2a55);border:2px solid var(--line)}
+.pilot img{width:100%;height:100%;object-fit:cover;display:block}
+.pilot b{display:block;margin-top:8px;font-size:15px}
+@media(max-width:760px){.pilots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band" id="pilots" style="background:var(--bg2)"><div class="in">
+  <h2 class="sec-t"><span class="k">파일럿</span><span class="e">Pilots</span></h2>
+  <p class="lead"><span class="k">조종석에 앉을 파일럿을 고르세요. 파일럿마다 능력과 대사가 다르고, 격추되면 구조 작전으로 데려와야 합니다.</span><span class="e">Choose who flies. Each pilot has their own ability and lines — and if they're shot down, you'll have to fly a rescue.</span></p>
+  <div class="pilots" id="pl"></div>
+</div></section>
+
+<style>
+.bosses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.bosses div{background:radial-gradient(circle at 50% 60%,#ff2d7a33,transparent 70%);padding:10px;text-align:center}
+.bosses img{width:100%;max-height:200px;object-fit:contain;filter:drop-shadow(0 10px 14px #000)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.modes div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg2)}
+.modes h3{font-size:24px;color:var(--or);margin-bottom:6px}.modes p{margin:0;color:var(--sub)}
+@media(max-width:700px){.bosses{grid-template-columns:repeat(3,minmax(0,1fr))}.bosses div:nth-child(n+4){display:none}.modes{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bosses"><div class="in">
+  <h2 class="sec-t"><span class="k">보스가 기다린다</span><span class="e">The bosses are waiting</span></h2>
+  <p class="lead"><span class="k">챕터마다 중간보스와 최종보스. 포구가 빛나고 점선이 그어지면, 다음 공격이 온다는 신호입니다.</span><span class="e">Mid-bosses and final bosses in every chapter. When the muzzles glow and dotted lines appear, the next attack is coming.</span></p>
+  <div class="bosses" id="bs"></div>
+  <div class="modes">
+    <div><h3><span class="k">스테이지 모드</span><span class="e">Stage mode</span></h3><p><span class="k">200개가 넘는 스테이지를 지형 지도 위에서 하나씩 정복하세요.</span><span class="e">Conquer 200+ stages one by one across chapter maps.</span></p></div>
+    <div><h3><span class="k">보스 타임어택</span><span class="e">Boss time attack</span></h3><p><span class="k">노멀·하드·익스퍼트, 보스마다 최고 기록에 도전하세요.</span><span class="e">Normal, Hard, Expert — chase a best time on every boss.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;min-height:44px;list-style-position:outside}
+.faq p{margin:0 0 16px;color:var(--sub)}
+</style>
+<section class="band faq" id="faq" style="background:var(--bg2)"><div class="in" style="max-width:820px">
+  <h2 class="sec-t">FAQ</h2>
+  <div id="fq"></div>
+</div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer img{width:46px}footer a{color:var(--ink)}
+</style>
+<footer><div class="in">
+  <a href="../index.html"><img src="../img/npg-pixel.webp" alt="No Problem Games"></a>
+  <span>© <span id="yr">2026</span> No Problem Games</span>
+  <a href="../privacy/index.html#zero-g"><span class="k">개인정보 처리방침</span><span class="e">Privacy Policy</span></a>
+  <a href="../index.html#contact"><span class="k">문의</span><span class="e">Contact</span></a>
+</div></footer>
+
+<script>
+{
+/* ===== 출시되면 여기만 고치면 됩니다 ===== */
+const PLAY_URL=''; // ← Google Play 주소. 예: 'https://play.google.com/store/apps/details?id=패키지이름'
+/* ======================================== */
+const root=document.documentElement,btns=document.querySelectorAll('.lang button');
+const setLang=l=>{root.dataset.lang=l;root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('npg-lang',l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('npg-lang')}catch(e){}
+setLang(saved||'ko');
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const B=(k,e)=>'<span class="k">'+k+'</span><span class="e">'+e+'</span>';
+if(PLAY_URL){const a=document.getElementById('playA');a.href=PLAY_URL;document.getElementById('playS').innerHTML=B('다운로드','Get it on');document.querySelector('.badge').style.display='none'}
+
+const ic=d=>'<svg viewBox="0 0 42 42" fill="none" stroke="#ff6a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const F=[
+ [ic('<rect x="12" y="4" width="18" height="30" rx="3"/><path d="M4 30h30v8H4z" stroke="#35e0ff"/>'),'세로도, 가로도','Portrait or landscape','폰을 돌리면 화면 구성이 맞춰 바뀝니다. 태블릿·폴드·플립도 지원.','Rotate your phone and the layout follows. Tablets, Fold and Flip too.'],
+ [ic('<circle cx="21" cy="21" r="15" stroke="#35e0ff"/><path d="M21 12v9l6 4"/>'),'ZERO-G 감속','ZERO-G slow-time','격추로 모은 게이지로 3초간 시간을 늦춥니다.','Spend the gauge you earn from kills to slow time for 3 s.'],
+ [ic('<path d="M21 4l6 14h-12z"/><path d="M9 30h24M13 38h16" stroke="#35e0ff"/>'),'나만의 기체','Your loadout','기체 강화, 유도탄·근접·폭탄, 지원 드론 좌우 장착.','Upgrade ships; equip missiles, melee, bombs and two drones.'],
+ [ic('<path d="M6 36L18 8l8 18 4-8 6 18z"/>'),'200+ 스테이지','200+ stages','챕터마다 새 배경·새 적·새 탄막, 그리고 보스.','Every chapter brings new scenery, enemies, barrages and bosses.'],
+ [ic('<circle cx="21" cy="17" r="7"/><path d="M8 38c2-8 8-11 13-11s11 3 13 11" stroke="#35e0ff"/>'),'격추와 구조','Downed & rescue','격추된 파일럿은 시간이 지나거나 구조 출격으로 데려옵니다.','Downed pilots return with time — or fly a rescue to bring them home.'],
+ [ic('<path d="M8 21l9 9 17-18"/>'),'뽑기 없음','No loot boxes','상점 상품은 내용이 정해져 있어요. 무작위 뽑기가 없습니다.','Every shop item has fixed contents. No random draws.']];
+document.getElementById('feat').innerHTML=F.map(f=>'<div>'+f[0]+'<h3>'+B(f[1],f[2])+'</h3><p>'+B(f[3],f[4])+'</p></div>').join('');
+
+const S=[['falcon','팔콘','Falcon','기본 지급 기체','Starter ship'],['kestrel','케스트럴','Kestrel','',''],['viper','바이퍼','Viper','',''],['manta','만타','Manta','',''],['osprey','오스프리','Osprey','',''],['ghost','고스트','Ghost','','']];
+document.getElementById('ships').innerHTML=S.map(s=>'<div class="ship"><img src="../img/ship-'+s[0]+'.webp" alt="'+s[2]+'" loading="lazy"><b>'+s[2].toUpperCase()+'</b><span>'+B(s[3],s[4])+'</span></div>').join('')+'<div class="ship" style="display:grid;place-items:center;color:var(--sub)">'+B('+ 6종 더','+ 6 more')+'</div>';
+
+const P=[['baek-yuna','백유나','Baek Yuna'],['ha-jun','하준','Ha Jun'],['mio','미오','Mio'],['shin-raon','신라온','Shin Raon'],['ren-vale','렌 베일','Ren Vale'],['hana-ito','하나 이토','Hana Ito']];
+document.getElementById('pl').innerHTML=P.map(p=>'<div class="pilot"><div class="face"><img src="../img/pilot-'+p[0]+'.webp" alt="'+p[2]+'" loading="lazy"></div><b>'+B(p[1],p[2])+'</b></div>').join('');
+document.getElementById('bs').innerHTML=['B04','M21','B22','B25','B10'].map(b=>'<div><img src="../img/boss-'+b+'.webp" alt="" loading="lazy"></div>').join('');
+
+const Q=[['무료인가요?','Is it free?','무료로 받아 끝까지 플레이할 수 있습니다. 게임 안에 선택형 인앱 결제와 광고가 있습니다.','Yes — free to download and play through. It has optional in-app purchases and ads.'],
+ ['뽑기(확률형 아이템)가 있나요?','Are there loot boxes?','없습니다. 상점 상품은 크리스탈·골드·기체처럼 내용이 정해져 있습니다.','No. Shop items such as crystals, gold and ships have fixed contents.'],
+ ['어떤 기기에서 할 수 있나요?','Which devices?','Android 폰과 태블릿에서 Google Play로 출시됩니다. 세로·가로, 폴더블·플립 화면을 모두 지원합니다.','Android phones and tablets via Google Play, in portrait or landscape, including foldables and flips.'],
+ ['계정을 만들어야 하나요?','Do I need an account?','아니요. 회원가입 없이 바로 시작합니다. 진행 데이터는 기기에 저장됩니다.','No sign-up needed. Your progress is saved on your device.'],
+ ['언제 나오나요?','When does it launch?','2027년 1월 Google Play 출시를 목표로 하고 있습니다. 그 전에 비공개 테스트를 진행합니다.','We are aiming for January 2027 on Google Play, with a closed test before that.']];
+document.getElementById('fq').innerHTML=Q.map(q=>'<details><summary>'+B(q[0],q[1])+'</summary><p>'+B(q[2],q[3])+'</p></details>').join('');
+document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.r);r.scrollBy({left:b.dataset.d*220,behavior:'smooth'})}));
+document.getElementById('ships').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.currentTarget.scrollBy({left:(e.key==='ArrowRight'?1:-1)*220,behavior:'smooth'})}});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---- ZERO-G mini demo ---- */
+const scr=document.getElementById('scr'),cv=document.getElementById('cv'),cx=cv.getContext('2d'),zb=document.getElementById('zg'),gs=[...document.querySelectorAll('.gauge i')];
+const ship=new Image();ship.src='../img/ship-falcon.webp';const boss=new Image();boss.src='../img/boss-B04.webp';
+let W=0,H=0,dpr=1,px=0,py=0,bul=[],shots=[],t=0,slow=0,gauge=1,bossHp=1,flash=0,last=0,hold=false,hits=0;
+const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=scr.clientWidth;H=scr.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);if(!px){px=W/2;py=H*.8}};
+const ro=new ResizeObserver(fit);ro.observe(scr);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const drawG=()=>gs.forEach((g,i)=>g.classList.toggle('f',gauge>i));
+const zgo=()=>{if(slow<=0&&gauge>=1){gauge--;slow=3;drawG()}};
+zb.addEventListener('click',zgo);
+const mv=e=>{const r=scr.getBoundingClientRect();px=Math.max(20,Math.min(W-20,e.clientX-r.left));py=Math.max(H*.35,Math.min(H-30,e.clientY-r.top-30))};
+scr.addEventListener('pointerdown',e=>{if(e.target===zb)return;hold=true;mv(e)});
+addEventListener('pointermove',e=>{if(hold)mv(e)});addEventListener('pointerup',()=>hold=false);
+const step=now=>{const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ const k=slow>0?.22:1;if(slow>0){slow-=dt;if(slow<=0)slow=0}
+ t+=dt*k;zb.classList.toggle('on',slow>0);
+ const bx=W/2+Math.sin(t*.7)*W*.25,by=H*.2;
+ if(Math.floor(t*5)!==Math.floor((t-dt*k)*5)){const n=12,o=t*1.3;for(let i=0;i<n;i++){const a=o+i*Math.PI*2/n;bul.push({x:bx,y:by+20,vx:Math.cos(a)*90,vy:Math.sin(a)*90+40,c:i%2?'#ff2d7a':'#35e0ff'})}}
+ if(Math.floor(now/110)!==Math.floor((now-dt*1000)/110))shots.push({x:px,y:py-24});
+ bul.forEach(b=>{b.x+=b.vx*dt*k;b.y+=b.vy*dt*k});bul=bul.filter(b=>b.x>-20&&b.x<W+20&&b.y>-20&&b.y<H+20);
+ shots.forEach(s=>s.y-=520*dt);shots=shots.filter(s=>{if(Math.abs(s.x-bx)<46&&Math.abs(s.y-by)<40){bossHp-=slow>0?.012:.006;flash=.08;hits++;if(hits%40===0&&gauge<3){gauge++;drawG()}return false}return s.y>-10});
+ if(bossHp<=0)bossHp=1;
+ for(const b of bul)if(Math.hypot(b.x-px,b.y-py)<7){b.y=H+99;flash=-.15}
+ cx.clearRect(0,0,W,H);
+ if(slow>0){cx.fillStyle='#35e0ff18';cx.fillRect(0,0,W,H)}
+ cx.globalAlpha=flash>0?.6:1;if(boss.complete)cx.drawImage(boss,bx-60,by-60,120,120*boss.height/boss.width);cx.globalAlpha=1;
+ cx.fillStyle='#fff3';cx.fillRect(W*.2,10+24,W*.6,5);cx.fillStyle='#ff6a2a';cx.fillRect(W*.2,34,W*.6*bossHp,5);
+ cx.fillStyle='#ffe9a8';shots.forEach(s=>cx.fillRect(s.x-2,s.y-8,4,12));
+ bul.forEach(b=>{cx.beginPath();cx.fillStyle=b.c;cx.shadowColor=b.c;cx.shadowBlur=8;cx.arc(b.x,b.y,4.5,0,7);cx.fill()});cx.shadowBlur=0;
+ if(ship.complete){const w=44,h=w*ship.height/ship.width;cx.drawImage(ship,px-w/2,py-h/2,w,h)}
+ if(flash<0){cx.fillStyle='#ff2d7a33';cx.fillRect(0,0,W,H)}
+ flash+=flash>0?-dt:dt;if(Math.abs(flash)<.01)flash=0;
+ requestAnimationFrame(step)};
+drawG();
+if(!reduce)requestAnimationFrame(step);else{fit();ship.onload=()=>cx.drawImage(ship,px-22,py-23,44,46)}
+}
+</script>
+</body>
+</html>

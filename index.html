@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Problem Games</title>
+<meta name="description" content="노프라블럼 게임즈 — 모바일 게임을 만드는 인디 개발사. 첫 작품 ZERO-G: Space Patrol.">
+<meta property="og:title" content="No Problem Games">
+<meta property="og:description" content="노프라블럼 게임즈 — 첫 작품 ZERO-G: Space Patrol">
+<meta property="og:image" content="img/og-zero-g.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 장난기 있는 인디 개발사 — 윙크하는 스마일 CI 그대로
+   IDEA: 오락실 앞에 붙은 커다란 스티커 간판
+   PICTURE: 첫 화면 절반을 차지하는 CI + 뒤에서 도는 햇살 줄무늬
+   COLOUR/TYPE: CI 빨강 #ef3b36 바탕, 스마일 노랑 #ffb703 포인트, 흰 글씨 / Jua 제목 + Noto Sans KR 본문
+   LAYOUT: 상단 바 → CI 간판 → 게임 카드(ZERO-G 크게) → 소개 → 문의 → 바닥글 */
+:root{color-scheme:light dark;--red:#ef3b36;--yel:#ffb703;--bg:light-dark(#fff8ef,#16100f);--ink:light-dark(#2a1210,#fbeee6);--sub:light-dark(#7a4b45,#c9a59d);--card:light-dark(#ffffff,#22191a);--line:light-dark(#f1dcd3,#3a2a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px Jua,sans-serif;margin-right:auto}
+.bar .brand img{width:40px;height:40px}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.bar nav a:hover{background:#0002}
+.lang{display:flex;background:#0002;border-radius:999px;padding:3px}
+.lang button{font:700 14px "Noto Sans KR",sans-serif;border:0;background:none;color:#fff;padding:6px 12px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:600px){.bar nav{order:3;width:100%;justify-content:space-between}.bar nav a{padding:6px 8px;font-size:14px}}
+</style>
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/favicon.png" alt="">No Problem Games</a>
+  <nav aria-label="메뉴">
+    <a href="#games"><span class="k">게임</span><span class="e">Games</span></a>
+    <a href="#about"><span class="k">소개</span><span class="e">About</span></a>
+    <a href="#contact"><span class="k">문의</span><span class="e">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="언어 / Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--red);color:#fff;text-align:center;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(56px,8vw,110px)}
+.rays{position:absolute;left:50%;top:44%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(#fff1 0 7.5deg,#0000 7.5deg 15deg);animation:spin 90s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+.sticker{position:relative;display:inline-block;background:#fff;border-radius:50%;width:min(78vw,440px);aspect-ratio:1;padding:9%;box-shadow:0 14px 0 #0003,0 0 0 10px var(--yel)}
+.sticker img{width:100%;height:100%;object-fit:contain;display:block}
+.hero h1{position:relative;font-size:clamp(34px,6vw,56px);margin-top:36px}
+.hero p{position:relative;max-width:34em;margin:12px auto 0;font-size:17px;opacity:.95}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--bg);clip-path:polygon(0 60%,10% 30%,20% 60%,30% 30%,40% 60%,50% 30%,60% 60%,70% 30%,80% 60%,90% 30%,100% 60%,100% 100%,0 100%)}
+</style>
+<section class="hero" id="top">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="sticker"><img src="img/npg-round.webp" alt="No Problem Games 로고"></div>
+  <h1><span class="k">재미는 크게, 걱정은 0</span><span class="e">Big fun, zero problems</span></h1>
+  <p><span class="k">노프라블럼 게임즈는 휴대폰에서 손끝으로 즐기는 게임을 만드는 1인 인디 개발사입니다.</span><span class="e">No Problem Games is a one-person indie studio making games you play with a fingertip on your phone.</span></p>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+
+<style>
+.sec-t{font-size:clamp(32px,4.5vw,48px);color:var(--red);margin-bottom:22px}
+.game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#0d0b14;color:#fff;border-radius:28px;overflow:hidden;text-decoration:none;box-shadow:0 10px 0 var(--yel);transition:transform .2s}
+.game:hover{transform:translateY(-4px)}
+.game .shot{position:relative;min-height:300px;background:url(img/title-bg-land.webp) center/cover}
+.game .shot img{position:absolute;left:8%;right:8%;bottom:10%;width:84%;filter:drop-shadow(0 6px 10px #000a)}
+.game .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.game h3{font-size:clamp(30px,3.6vw,42px)}
+.tag{display:inline-block;align-self:flex-start;background:var(--yel);color:#2a1210;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+.game ul{margin:0;padding-left:18px;color:#d8d4e8}
+.go{align-self:flex-start;margin-top:6px;background:var(--red);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;min-height:44px}
+.next{margin-top:22px;border:3px dashed var(--line);border-radius:22px;padding:22px;text-align:center;color:var(--sub)}
+@media(max-width:760px){.game{grid-template-columns:1fr}.game .shot{min-height:220px}}
+</style>
+<section class="band" id="games"><div class="in">
+  <h2 class="sec-t"><span class="k">우리 게임</span><span class="e">Our games</span></h2>
+  <a class="game" href="zero-g/index.html">
+    <div class="shot"><img src="img/zerog-logo.webp" alt="ZERO-G Space Patrol"></div>
+    <div class="txt">
+      <span class="tag"><span class="k">2027년 1월 Google Play 출시 예정</span><span class="e">Coming to Google Play, January 2027</span></span>
+      <h3>ZERO-G: Space Patrol</h3>
+      <ul>
+        <li><span class="k">세로로도 가로로도 즐기는 탄막 슈팅</span><span class="e">A bullet-hell shooter in portrait or landscape</span></li>
+        <li><span class="k">적탄을 느리게 만드는 ZERO-G 시간 감속</span><span class="e">ZERO-G time-slow that bends the barrage</span></li>
+        <li><span class="k">200개가 넘는 스테이지와 보스 타임어택</span><span class="e">200+ stages and boss time attack</span></li>
+      </ul>
+      <span class="go"><span class="k">게임 보러 가기 →</span><span class="e">See the game →</span></span>
+    </div>
+  </a>
+  <div class="next"><span class="k">다음 게임을 만들고 있어요.</span><span class="e">The next game is in the works.</span></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about .pix{background:var(--card);border-radius:24px;padding:28px;border:3px solid var(--line)}
+.about .pix img{width:100%;display:block}
+.about p{font-size:17px;max-width:36em}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.vals div{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}
+.vals b{display:block;font:22px Jua,sans-serif;color:var(--red)}
+.vals span{color:var(--sub);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about .pix{max-width:320px}.vals{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="in about">
+  <div class="pix"><img src="img/npg-pixel.webp" alt="No Problem Games 픽셀 로고"></div>
+  <div>
+    <h2 class="sec-t"><span class="k">노프라블럼 게임즈</span><span class="e">About us</span></h2>
+    <p><span class="k">기획부터 그림 정리, 코드, 출시까지 한 사람이 직접 합니다. 오래 붙잡고 놀 수 있는 손맛 좋은 게임을 목표로, 플레이어 의견을 듣고 계속 고쳐 나갑니다.</span><span class="e">One person handles everything from design and art to code and release. We aim for games with great feel that you can keep coming back to, and we keep improving them based on what players tell us.</span></p>
+    <div class="vals">
+      <div><b><span class="k">손맛</span><span class="e">Feel</span></b><span><span class="k">한 손가락으로도 시원하게</span><span class="e">Satisfying with one finger</span></span></div>
+      <div><b><span class="k">공정함</span><span class="e">Fair play</span></b><span><span class="k">뽑기 없는 정해진 상품</span><span class="e">No loot boxes, fixed rewards</span></span></div>
+      <div><b><span class="k">모든 화면</span><span class="e">Any screen</span></b><span><span class="k">폰·태블릿·폴더블까지</span><span class="e">Phones, tablets, foldables</span></span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--yel);color:#2a1210;border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.contact h2{font-size:clamp(28px,4vw,40px)}
+.contact p{margin:6px 0 0}
+.mail{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mail a,.mail button{font:700 17px "Noto Sans KR",sans-serif;background:#2a1210;color:#fff;border:0;border-radius:999px;padding:12px 20px;min-height:44px;text-decoration:none;cursor:pointer}
+.mail button{background:#fff;color:#2a1210}
+</style>
+<section class="band" id="contact"><div class="in contact">
+  <div>
+    <h2><span class="k">문의하기</span><span class="e">Get in touch</span></h2>
+    <p><span class="k">게임 문의·버그 제보·제휴 모두 이메일로 받아요.</span><span class="e">Support, bug reports and partnerships — all by email.</span></p>
+  </div>
+  <div class="mail"><a id="mailA" href="#"></a><button type="button" id="copyB"><span class="k">주소 복사</span><span class="e">Copy</span></button></div>
+</div></section>
+
+<style>
+footer{background:#2a1210;color:#f3dcd6;padding:28px max(5vw,16px);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer img{width:44px}
+footer a{color:#fff}
+footer .sp{margin-left:auto}
+</style>
+<footer><div class="in">
+  <img src="img/npg-pixel.webp" alt="">
+  <span>© <span id="yr">2026</span> No Problem Games</span>
+  <a href="privacy/index.html"><span class="k">개인정보 처리방침</span><span class="e">Privacy Policy</span></a>
+  <a href="zero-g/index.html">ZERO-G</a>
+</div></footer>
+
+<script>
+{
+/* ===== 여기만 고치면 됩니다 ===== */
+const SITE={email:''}; // ← 문의 이메일을 따옴표 안에 넣으세요. 예: 'hello@example.com'
+/* ================================= */
+const root=document.documentElement,btns=document.querySelectorAll('.lang button');
+if(!SITE.email)document.querySelector('.mail').innerHTML='<span style="font-weight:700"><span class="k">이메일 주소 준비 중</span><span class="e">Email coming soon</span></span>';
+const setLang=l=>{root.dataset.lang=l;root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('npg-lang',l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('npg-lang')}catch(e){}
+setLang(saved||'ko');
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const a=document.getElementById('mailA'),cb=document.getElementById('copyB');
+if(a){a.textContent=SITE.email;a.href='mailto:'+SITE.email;}
+if(cb)cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE.email);cb.textContent='✓'}catch(e){cb.textContent=SITE.email}});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
