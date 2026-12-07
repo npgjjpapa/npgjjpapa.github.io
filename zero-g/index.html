@@ -48,9 +48,9 @@ html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
   <nav aria-label="메뉴">
     <a href="#demo">ZERO-G</a>
     <a href="#features"><span class="k">특징</span><span class="e">Features</span></a>
-    <a href="#hangar"><span class="k">격납고</span><span class="e">Hangar</span></a>
     <a href="#pilots"><span class="k">파일럿</span><span class="e">Pilots</span></a>
-    <a href="#bosses"><span class="k">보스</span><span class="e">Bosses</span></a>
+    <a href="#hangar"><span class="k">전투기</span><span class="e">Fighters</span></a>
+    <a href="#modes"><span class="k">모드</span><span class="e">Modes</span></a>
     <a href="#faq">FAQ</a>
   </nav>
   <div class="lang" role="group" aria-label="언어 / Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
@@ -130,6 +130,20 @@ html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
 </div></section>
 
 <style>
+.pilots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pilot{text-align:center}
+.pilot .face{aspect-ratio:160/210;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#2a2150,#ff6a2a55);border:2px solid var(--line)}
+.pilot img{width:100%;height:100%;object-fit:cover;display:block}
+.pilot b{display:block;margin-top:8px;font-size:15px}
+@media(max-width:760px){.pilots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band" id="pilots"><div class="in">
+  <h2 class="sec-t"><span class="k">파일럿</span><span class="e">Pilots</span></h2>
+  <p class="lead"><span class="k">조종석에 앉을 파일럿을 고르세요. 파일럿마다 능력과 대사가 다르고, 격추되면 구조 작전으로 데려와야 합니다.</span><span class="e">Choose who flies. Each pilot has their own ability and lines — and if they're shot down, you'll have to fly a rescue.</span></p>
+  <div class="pilots" id="pl"></div>
+</div></section>
+
+<style>
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
 .rail>*{flex:none;scroll-snap-align:start}
 .ship{width:200px;background:linear-gradient(#1b1736,#100d22);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center}
@@ -139,40 +153,22 @@ html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
 .arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:-4px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
 </style>
-<section class="band" id="hangar"><div class="in">
-  <h2 class="sec-t"><span class="k">격납고</span><span class="e">Hangar</span></h2>
+<section class="band" id="hangar" style="background:var(--bg2)"><div class="in">
+  <h2 class="sec-t"><span class="k">전투기</span><span class="e">Fighters</span></h2>
   <p class="lead"><span class="k">전투기 12종. 고르고, 강화하고, 유도탄·근접 무기·폭탄과 지원 드론 12종을 장착하세요.</span><span class="e">12 fighters. Pick, upgrade, and equip missiles, melee, bombs and 12 kinds of support drones.</span></p>
   <div class="rail" id="ships" tabindex="0" aria-label="전투기"></div>
   <div class="arrows"><button type="button" data-r="ships" data-d="-1" aria-label="이전">‹</button><button type="button" data-r="ships" data-d="1" aria-label="다음">›</button></div>
 </div></section>
 
 <style>
-.pilots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.pilot{text-align:center}
-.pilot .face{aspect-ratio:160/210;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#2a2150,#ff6a2a55);border:2px solid var(--line)}
-.pilot img{width:100%;height:100%;object-fit:cover;display:block}
-.pilot b{display:block;margin-top:8px;font-size:15px}
-@media(max-width:760px){.pilots{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-<section class="band" id="pilots" style="background:var(--bg2)"><div class="in">
-  <h2 class="sec-t"><span class="k">파일럿</span><span class="e">Pilots</span></h2>
-  <p class="lead"><span class="k">조종석에 앉을 파일럿을 고르세요. 파일럿마다 능력과 대사가 다르고, 격추되면 구조 작전으로 데려와야 합니다.</span><span class="e">Choose who flies. Each pilot has their own ability and lines — and if they're shot down, you'll have to fly a rescue.</span></p>
-  <div class="pilots" id="pl"></div>
-</div></section>
-
-<style>
-.bosses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
-.bosses div{background:radial-gradient(circle at 50% 60%,#ff2d7a33,transparent 70%);padding:10px;text-align:center}
-.bosses img{width:100%;max-height:200px;object-fit:contain;filter:drop-shadow(0 10px 14px #000)}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .modes div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg2)}
 .modes h3{font-size:24px;color:var(--or);margin-bottom:6px}.modes p{margin:0;color:var(--sub)}
-@media(max-width:700px){.bosses{grid-template-columns:repeat(3,minmax(0,1fr))}.bosses div:nth-child(n+4){display:none}.modes{grid-template-columns:1fr}}
+@media(max-width:700px){.modes{grid-template-columns:1fr}}
 </style>
-<section class="band" id="bosses"><div class="in">
-  <h2 class="sec-t"><span class="k">보스가 기다린다</span><span class="e">The bosses are waiting</span></h2>
-  <p class="lead"><span class="k">챕터마다 중간보스와 최종보스. 포구가 빛나고 점선이 그어지면, 다음 공격이 온다는 신호입니다.</span><span class="e">Mid-bosses and final bosses in every chapter. When the muzzles glow and dotted lines appear, the next attack is coming.</span></p>
-  <div class="bosses" id="bs"></div>
+<section class="band" id="modes"><div class="in">
+  <h2 class="sec-t"><span class="k">게임 모드</span><span class="e">Game modes</span></h2>
+  <p class="lead"><span class="k">챕터마다 중간보스와 최종보스가 기다립니다.</span><span class="e">Mid-bosses and final bosses await in every chapter.</span></p>
   <div class="modes">
     <div><h3><span class="k">스테이지 모드</span><span class="e">Stage mode</span></h3><p><span class="k">200개가 넘는 스테이지를 지형 지도 위에서 하나씩 정복하세요.</span><span class="e">Conquer 200+ stages one by one across chapter maps.</span></p></div>
     <div><h3><span class="k">보스 타임어택</span><span class="e">Boss time attack</span></h3><p><span class="k">노멀·하드·익스퍼트, 보스마다 최고 기록에 도전하세요.</span><span class="e">Normal, Hard, Expert — chase a best time on every boss.</span></p></div>
@@ -224,12 +220,12 @@ const F=[
  [ic('<path d="M8 21l9 9 17-18"/>'),'뽑기 없음','No loot boxes','상점 상품은 내용이 정해져 있어요. 무작위 뽑기가 없습니다.','Every shop item has fixed contents. No random draws.']];
 document.getElementById('feat').innerHTML=F.map(f=>'<div>'+f[0]+'<h3>'+B(f[1],f[2])+'</h3><p>'+B(f[3],f[4])+'</p></div>').join('');
 
+/* 파일럿·전투기 그림은 임시(게임 스프라이트). 새 그림은 img/pilot-이름.webp, img/ship-이름.webp 로 같은 이름에 덮어쓰면 바뀜 */
 const S=[['falcon','팔콘','Falcon','기본 지급 기체','Starter ship'],['kestrel','케스트럴','Kestrel','',''],['viper','바이퍼','Viper','',''],['manta','만타','Manta','',''],['osprey','오스프리','Osprey','',''],['ghost','고스트','Ghost','','']];
 document.getElementById('ships').innerHTML=S.map(s=>'<div class="ship"><img src="../img/ship-'+s[0]+'.webp" alt="'+s[2]+'" loading="lazy"><b>'+s[2].toUpperCase()+'</b><span>'+B(s[3],s[4])+'</span></div>').join('')+'<div class="ship" style="display:grid;place-items:center;color:var(--sub)">'+B('+ 6종 더','+ 6 more')+'</div>';
 
 const P=[['baek-yuna','백유나','Baek Yuna'],['ha-jun','하준','Ha Jun'],['mio','미오','Mio'],['shin-raon','신라온','Shin Raon'],['ren-vale','렌 베일','Ren Vale'],['hana-ito','하나 이토','Hana Ito']];
 document.getElementById('pl').innerHTML=P.map(p=>'<div class="pilot"><div class="face"><img src="../img/pilot-'+p[0]+'.webp" alt="'+p[2]+'" loading="lazy"></div><b>'+B(p[1],p[2])+'</b></div>').join('');
-document.getElementById('bs').innerHTML=['B04','M21','B22','B25','B10'].map(b=>'<div><img src="../img/boss-'+b+'.webp" alt="" loading="lazy"></div>').join('');
 
 const Q=[['무료인가요?','Is it free?','무료로 받아 끝까지 플레이할 수 있습니다. 게임 안에 선택형 인앱 결제와 광고가 있습니다.','Yes — free to download and play through. It has optional in-app purchases and ads.'],
  ['뽑기(확률형 아이템)가 있나요?','Are there loot boxes?','없습니다. 상점 상품은 크리스탈·골드·기체처럼 내용이 정해져 있습니다.','No. Shop items such as crystals, gold and ships have fixed contents.'],

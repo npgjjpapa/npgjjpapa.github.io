@@ -46,8 +46,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 <header class="bar">
   <a class="brand" href="#top"><img src="img/favicon.png" alt="">No Problem Games</a>
   <nav aria-label="메뉴">
-    <a href="#games"><span class="k">게임</span><span class="e">Games</span></a>
     <a href="#about"><span class="k">소개</span><span class="e">About</span></a>
+    <a href="#games"><span class="k">게임</span><span class="e">Games</span></a>
     <a href="#contact"><span class="k">문의</span><span class="e">Contact</span></a>
   </nav>
   <div class="lang" role="group" aria-label="언어 / Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
@@ -70,6 +70,30 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
   <p><span class="k">노프라블럼 게임즈는 휴대폰에서 손끝으로 즐기는 게임을 만드는 1인 인디 개발사입니다.</span><span class="e">No Problem Games is a one-person indie studio making games you play with a fingertip on your phone.</span></p>
   <div class="wave" aria-hidden="true"></div>
 </section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about .pix{background:var(--card);border-radius:24px;padding:28px;border:3px solid var(--line)}
+.about .pix img{width:100%;display:block}
+.about p{font-size:17px;max-width:36em}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.vals div{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}
+.vals b{display:block;font:22px Jua,sans-serif;color:var(--red)}
+.vals span{color:var(--sub);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about .pix{max-width:320px}.vals{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="in about">
+  <div class="pix"><img src="img/npg-pixel.webp" alt="No Problem Games 픽셀 로고"></div>
+  <div>
+    <h2 class="sec-t"><span class="k">노프라블럼 게임즈</span><span class="e">About us</span></h2>
+    <p><span class="k">기획부터 그림 정리, 코드, 출시까지 한 사람이 직접 합니다. 오래 붙잡고 놀 수 있는 손맛 좋은 게임을 목표로, 플레이어 의견을 듣고 계속 고쳐 나갑니다.</span><span class="e">One person handles everything from design and art to code and release. We aim for games with great feel that you can keep coming back to, and we keep improving them based on what players tell us.</span></p>
+    <div class="vals">
+      <div><b><span class="k">손맛</span><span class="e">Feel</span></b><span><span class="k">한 손가락으로도 시원하게</span><span class="e">Satisfying with one finger</span></span></div>
+      <div><b><span class="k">공정함</span><span class="e">Fair play</span></b><span><span class="k">뽑기 없는 정해진 상품</span><span class="e">No loot boxes, fixed rewards</span></span></div>
+      <div><b><span class="k">모든 화면</span><span class="e">Any screen</span></b><span><span class="k">폰·태블릿·폴더블까지</span><span class="e">Phones, tablets, foldables</span></span></div>
+    </div>
+  </div>
+</div></section>
 
 <style>
 .sec-t{font-size:clamp(32px,4.5vw,48px);color:var(--red);margin-bottom:22px}
@@ -101,30 +125,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
     </div>
   </a>
   <div class="next"><span class="k">다음 게임을 만들고 있어요.</span><span class="e">The next game is in the works.</span></div>
-</div></section>
-
-<style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
-.about .pix{background:var(--card);border-radius:24px;padding:28px;border:3px solid var(--line)}
-.about .pix img{width:100%;display:block}
-.about p{font-size:17px;max-width:36em}
-.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.vals div{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}
-.vals b{display:block;font:22px Jua,sans-serif;color:var(--red)}
-.vals span{color:var(--sub);font-size:15px}
-@media(max-width:760px){.about{grid-template-columns:1fr}.about .pix{max-width:320px}.vals{grid-template-columns:1fr}}
-</style>
-<section class="band" id="about"><div class="in about">
-  <div class="pix"><img src="img/npg-pixel.webp" alt="No Problem Games 픽셀 로고"></div>
-  <div>
-    <h2 class="sec-t"><span class="k">노프라블럼 게임즈</span><span class="e">About us</span></h2>
-    <p><span class="k">기획부터 그림 정리, 코드, 출시까지 한 사람이 직접 합니다. 오래 붙잡고 놀 수 있는 손맛 좋은 게임을 목표로, 플레이어 의견을 듣고 계속 고쳐 나갑니다.</span><span class="e">One person handles everything from design and art to code and release. We aim for games with great feel that you can keep coming back to, and we keep improving them based on what players tell us.</span></p>
-    <div class="vals">
-      <div><b><span class="k">손맛</span><span class="e">Feel</span></b><span><span class="k">한 손가락으로도 시원하게</span><span class="e">Satisfying with one finger</span></span></div>
-      <div><b><span class="k">공정함</span><span class="e">Fair play</span></b><span><span class="k">뽑기 없는 정해진 상품</span><span class="e">No loot boxes, fixed rewards</span></span></div>
-      <div><b><span class="k">모든 화면</span><span class="e">Any screen</span></b><span><span class="k">폰·태블릿·폴더블까지</span><span class="e">Phones, tablets, foldables</span></span></div>
-    </div>
-  </div>
 </div></section>
 
 <style>
@@ -160,7 +160,7 @@ footer .sp{margin-left:auto}
 <script>
 {
 /* ===== 여기만 고치면 됩니다 ===== */
-const SITE={email:''}; // ← 문의 이메일을 따옴표 안에 넣으세요. 예: 'hello@example.com'
+const SITE={email:['bumhan82','gmail.com'].join('@')}; // ← 문의 이메일을 따옴표 안에 넣으세요. 예: 'hello@example.com'
 /* ================================= */
 const root=document.documentElement,btns=document.querySelectorAll('.lang button');
 if(!SITE.email)document.querySelector('.mail').innerHTML='<span style="font-weight:700"><span class="k">이메일 주소 준비 중</span><span class="e">Email coming soon</span></span>';
