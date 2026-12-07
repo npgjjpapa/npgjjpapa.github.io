@@ -40,8 +40,16 @@ html[data-lang=en] .k,html[data-lang=ko] .e{display:none}
 .lang{display:flex;background:#0002;border-radius:999px;padding:3px}
 .lang button{font:700 14px "Noto Sans KR",sans-serif;border:0;background:none;color:#fff;padding:6px 12px;min-height:36px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+.snd{display:inline-flex;align-items:center;gap:6px;border:0;background:#0002;color:#fff;border-radius:999px;padding:6px 12px 6px 10px;min-height:42px;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.snd svg{width:20px;height:20px}
+.snd .on{display:none}.snd[aria-pressed=true] .on{display:inline-flex}.snd[aria-pressed=true] .off{display:none}
+.snd[aria-pressed=true]{background:#fff;color:var(--red)}
+.snd[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;height:5px;background:currentColor;border-radius:1px}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}
+@keyframes eq{to{height:14px}}
 button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-@media(max-width:600px){.bar nav{order:3;width:100%;justify-content:space-between}.bar nav a{padding:6px 8px;font-size:14px}}
+@media(max-width:600px){.bar nav{order:3;flex:1;justify-content:space-between}.snd{order:4}.snd>.off{display:none}.bar nav a{padding:6px 8px;font-size:14px}}
 </style>
 <header class="bar">
   <a class="brand" href="#top"><img src="img/favicon.png" alt="">No Problem Games</a>
@@ -51,6 +59,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
     <a href="#contact"><span class="k">문의</span><span class="e">Contact</span></a>
   </nav>
   <div class="lang" role="group" aria-label="언어 / Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
+  <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="배경 음악 켜기/끄기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span class="eq on" aria-hidden="true"><i></i><i></i><i></i></span><span class="off"><span class="k">음악</span><span class="e">Music</span></span></button>
+  <audio id="bgm" src="audio/home-bgm.mp3" loop preload="none"></audio>
 </header>
 
 <style>
@@ -195,6 +205,12 @@ const a=document.getElementById('mailA'),cb=document.getElementById('copyB');
 if(a){a.textContent=SITE.email;a.href='mailto:'+SITE.email;}
 if(cb)cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE.email);cb.textContent='✓'}catch(e){cb.textContent=SITE.email}});
 document.getElementById('yr').textContent=new Date().getFullYear();
+const bgm=document.getElementById('bgm'),snd=document.getElementById('snd');bgm.volume=.35;
+const setSnd=on=>{snd.setAttribute('aria-pressed',on);try{localStorage.setItem('npg-bgm',on?'on':'off')}catch(e){}};
+const play=()=>bgm.play().then(()=>setSnd(true)).catch(()=>setSnd(false));
+snd.addEventListener('click',()=>{if(bgm.paused)play();else{bgm.pause();setSnd(false)}});
+let want=null;try{want=localStorage.getItem('npg-bgm')}catch(e){}
+if(want==='on'){const go=e=>{if(e.target.closest&&e.target.closest('#snd'))return;play();removeEventListener('pointerdown',go)};addEventListener('pointerdown',go)}
 }
 </script>
 </body>
