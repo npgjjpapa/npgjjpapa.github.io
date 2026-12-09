@@ -50,7 +50,7 @@ th{color:var(--sub);font-weight:600}
 <p class="sub">노프라블럼 게임즈 · 시행일 2027-01-15 · 대상: ZERO-G</p>
 <div class="glance"><b>한눈에 보기</b><ul>
 <li>회원가입이 없고, 이름·전화번호·이메일 같은 정보를 게임에서 직접 받지 않습니다.</li>
-<li>게임 진행은 이용자 기기 안에만 저장됩니다.</li>
+<li>게임 진행은 이용자 기기 안에 저장됩니다. 환경설정에서 구글 로그인을 하면 Google Play 게임즈 클라우드에도 저장되어 다른 기기에서 이어서 할 수 있습니다(선택).</li>
 <li>광고를 보여 주기 위해 Google AdMob이 광고 ID 등 기기 정보를 수집합니다. 설정에서 광고 ID를 지우거나 재설정할 수 있습니다.</li>
 <li>결제는 Google Play가 처리하며, 카드번호 같은 결제 정보는 회사가 받지 않습니다.</li>
 <li>문의: NoProblem Games 고객지원 · bumhan82@gmail.com</li></ul>
@@ -162,13 +162,13 @@ function render(){
   const row=s=>'<tr>'+td(0,esc(T(s.name)))+td(1,esc(T(s.items)))+td(2,esc(T(s.purpose)))+td(3,esc(T(s.keep)))+'</tr>';
   const xrow=s=>'<tr>'+td(4,esc(T(s.who)))+td(0,esc(T(s.name)))+td(5,esc(T(s.where)))+td(6,s.link?'<a href="'+esc(s.link)+'" target="_blank" rel="noopener">'+(ko?'정책 보기':'Policy')+'</a>':'')+'</tr>';
   const gtab='<table class="stack"><thead><tr><th>'+(ko?'게임':'Game')+'</th><th>'+(ko?'패키지':'Package')+'</th><th>'+(ko?'쓰는 서비스':'Services used')+'</th></tr></thead><tbody>'+games.map(x=>'<tr>'+td(7,esc(T(x.name)))+td(8,esc(x.pkg))+td(9,esc(x.uses.map(k=>T(SERVICES[k].name)).join(', ')))+'</tr>').join('')+'</tbody></table>';
-  const hasAds=used.includes('admob'),hasBill=used.includes('billing');
+  const hasAds=used.includes('admob'),hasBill=used.includes('billing'),hasCloud=used.includes('cloud');
   const K=`
 <h1>개인정보 처리방침</h1>
 <p class="sub">${esc(dev)} · 시행일 ${esc(DEV.effective)} · 대상: ${esc(gname)}</p>
 <div class="glance"><b>한눈에 보기</b><ul>
 <li>회원가입이 없고, 이름·전화번호·이메일 같은 정보를 게임에서 직접 받지 않습니다.</li>
-<li>게임 진행은 이용자 기기 안에만 저장됩니다.</li>
+${hasCloud?'<li>게임 진행은 이용자 기기 안에 저장됩니다. 환경설정에서 구글 로그인을 하면 Google Play 게임즈 클라우드에도 저장되어 다른 기기에서 이어서 할 수 있습니다(선택).</li>':'<li>게임 진행은 이용자 기기 안에만 저장됩니다.</li>'}
 ${hasAds?'<li>광고를 보여 주기 위해 Google AdMob이 광고 ID 등 기기 정보를 수집합니다. 설정에서 광고 ID를 지우거나 재설정할 수 있습니다.</li>':''}
 ${hasBill?'<li>결제는 Google Play가 처리하며, 카드번호 같은 결제 정보는 회사가 받지 않습니다.</li>':''}
 <li>문의: ${esc(T(DEV.officer))} · ${esc(DEV.email)}</li></ul>
@@ -205,7 +205,7 @@ ${hasAds?'<p>게임은 광고를 위해 기기의 광고 식별자를 사용하�
 <p class="sub">${esc(dev)} · Effective ${esc(DEV.effective)} · Applies to: ${esc(gname)}</p>
 <div class="glance"><b>At a glance</b><ul>
 <li>No sign-up. We do not ask for your name, phone number or email in the game.</li>
-<li>Your game progress is stored only on your device.</li>
+${hasCloud?'<li>Your game progress is stored on your device. If you sign in with Google in Settings, it is also saved to Google Play Games cloud so you can continue on other devices (optional).</li>':'<li>Your game progress is stored only on your device.</li>'}
 ${hasAds?'<li>Google AdMob collects device data such as the advertising ID to show ads. You can delete or reset the advertising ID in your device settings.</li>':''}
 ${hasBill?'<li>Payments are processed by Google Play. We never receive card numbers or other payment details.</li>':''}
 <li>Contact: ${esc(T(DEV.officer))} · ${esc(DEV.email)}</li></ul></div>
